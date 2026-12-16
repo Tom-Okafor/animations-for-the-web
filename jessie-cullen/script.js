@@ -22,7 +22,22 @@ const fadeArrow = function () {
 }
 
 
+const animateBlob = function () {
+    const blobGroups = document.querySelectorAll('.blob')
+    const sections = document.querySelectorAll('section')
+
+    blobGroups.forEach((blob, index) => {
+        const currentSection = sections[index]
+        if (window.scrollY > (currentSection.offsetTop - 350)) {
+            blob.classList.add('in-view')
+        } else {
+            blob.classList.remove('in-view')
+        }
+    })
+}
+
 window.addEventListener('scroll', function () {
     fadeHeader()
     fadeArrow()
+    animateBlob()
 })
