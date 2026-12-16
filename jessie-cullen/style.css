@@ -46,7 +46,11 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font: inherit;
 }
+
+
+
 
 
 body {
@@ -55,6 +59,7 @@ body {
     font-size: 2.5rem;
     line-height: 1.25;
     margin-top: 100vh;
+
 }
 
 h1 {
@@ -132,9 +137,19 @@ svg {
 
 .blob path {
     transform: scale(0);
-    transition: all 3.5s ease-out;
+    transition: all 3s;
 }
 
 .blob.in-view path {
     transform: scale(3.5);
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    background-color: var(--purple);
+    background-image: linear-gradient(180deg, var(--white), var(--pink), var(--purple), var(--red));
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--black);
 }
