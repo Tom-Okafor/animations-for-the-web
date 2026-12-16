@@ -2,10 +2,6 @@
 
 
 
-const easeInSine = function (x) {
-    return 1 - Math.cos((x * Math.PI) / 2)
-}
-
 const easing = function (x) {
     return x * x * x;
 }
@@ -13,7 +9,7 @@ const easing = function (x) {
 const fadeHeader = function () {
     const header_element = document.querySelector('header')
     const scroll_position = window.scrollY;
-    const header_opacity = 1 - easeInSine(scroll_position / 500)
+    const header_opacity = 1 - easing(scroll_position / 500)
     header_element.style.opacity = header_opacity
 }
 
